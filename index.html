@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!--
+      Os metadados abaixo (title, description, og:*) devem refletir o que
+      está em `src/data/profile.ts` (campo `seo`). Eles ficam duplicados
+      aqui porque este é um SPA estático — sem isso, redes sociais e
+      buscadores não conseguem ler o <head> antes do JS rodar.
+    -->
+    <title>Ernesto Bertoldo Brito Costa — Full Stack Developer | Docker & Cloud</title>
+    <meta
+      name="description"
+      content="Portfólio de Ernesto Bertoldo Brito Costa, Desenvolvedor Full Stack com infraestrutura própria em Docker, Linux e PostgreSQL — do código ao deploy."
+    />
+    <meta name="author" content="Ernesto Bertoldo Brito Costa" />
+    <meta name="theme-color" content="#0F172A" />
+
+    <meta property="og:title" content="Ernesto Bertoldo Brito Costa — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Desenvolvimento Full Stack com infraestrutura própria — do código ao deploy em containers."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <!--
+      Dados estruturados (schema.org/Person) — ajudam buscadores a entender
+      quem você é e o que faz, e podem melhorar como o Google exibe seu nome
+      em buscas. Troque "url" pelo domínio real depois do deploy.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ernesto Bertoldo Brito Costa",
+        "alternateName": "Ernesto Costa",
+        "jobTitle": "Full Stack Developer",
+        "description": "Full Stack Developer | Docker & Cloud | Engenheiro da Computação",
+        "sameAs": ["https://github.com/ernestocosta"],
+        "knowsAbout": [
+          "Full Stack Development",
+          "React",
+          "Node.js",
+          "Docker",
+          "DevOps",
+          "Infraestrutura de TI",
+          "PostgreSQL"
+        ],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "CESUPA" },
+          { "@type": "CollegeOrUniversity", "name": "FIAP" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

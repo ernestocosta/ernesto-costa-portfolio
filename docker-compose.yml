@@ -1,0 +1,12 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ernesto-costa-portfolio:latest
+    container_name: ernesto-costa-portfolio
+    restart: unless-stopped
+    ports:
+      # HOST:CONTAINER — altere a porta do HOST (esquerda) se 8095 já
+      # estiver em uso em algum outro sistema do servidor.
+      - "8095:80"
