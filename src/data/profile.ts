@@ -174,7 +174,7 @@ export const profile = {
       description:
         "API para processamento, organização e priorização de vulnerabilidades (CVEs) coletadas via SIEM Wazuh, com critérios de severidade e impacto operacional.",
       tech: ["Python", "FastAPI", "Wazuh (SIEM)", "CVE/CVSS"],
-      // github: "", // TODO: adicionar link quando o repositório for publicado
+      github: "https://github.com/ernestocosta/-WZ-Risk-API",
       accent: "from-cyan-500/30 to-sky-400/20",
     },
   ] as Project[],
