@@ -182,8 +182,8 @@ export default function Hero() {
             <ArrowRight size={19} className="group-hover:translate-x-1 transition-transform" />
           </a>
           <a
-            href="/cv/Ernesto-Costa-CV.pdf"
-            download="Ernesto-Costa-CV.pdf"
+            href="/cv/Ernesto-Costa-Full-Stack-Developer-CV.pdf"
+            download="Ernesto-Costa-Full-Stack-Developer-CV.pdf"
             className="inline-flex items-center gap-2 rounded-xl glass-strong px-7 py-4 text-lg font-medium hover:bg-white/10 transition"
           >
             <Download size={19} /> Baixar CV
