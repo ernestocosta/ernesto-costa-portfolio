@@ -31,27 +31,27 @@ const risk = {
 function EproMock() {
   const rows = [
     {
-      at: "Atend. 48213",
+      at: "Atend. 00104",
       sym: "Febre 38,6 °C · calafrios",
       level: "red" as const,
       label: "Vermelho",
     },
     {
-      at: "Atend. 47990",
+      at: "Atend. 00117",
       sym: "Náusea · 3 episódios de vômito",
       level: "yellow" as const,
       label: "Amarelo",
     },
-    { at: "Atend. 48102", sym: "Fadiga leve", level: "green" as const, label: "Verde" },
+    { at: "Atend. 00125", sym: "Fadiga leve", level: "green" as const, label: "Verde" },
     {
-      at: "Atend. 47851",
+      at: "Atend. 00131",
       sym: "Diarreia · 4 vezes no dia",
       level: "yellow" as const,
       label: "Amarelo",
     },
   ];
   return (
-    <Frame url="epro.hbp.com/alertas">
+    <Frame url="demo.local/epro/alertas">
       <div className="flex items-center justify-between">
         <div className="font-display text-base font-semibold">Alertas da enfermagem</div>
         <div className="flex gap-1.5 text-[11px]">
@@ -88,12 +88,10 @@ function PlantaoMock() {
     { k: "Risco de queda", v: "Morse 45 · alto", src: "SBAR" },
   ];
   return (
-    <Frame url="plantao.hbp.com/unidade/4-andar/leito-412">
+    <Frame url="demo.local/plantao/unidade-b/leito-07">
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-mono text-[11px] text-muted-foreground">
-            Leito 412 · Atend. 51874
-          </div>
+          <div className="font-mono text-[11px] text-muted-foreground">Leito 07 · Atend. 00321</div>
           <div className="font-display text-base font-semibold">
             Passagem de plantão · FOR_GEF.02
           </div>
@@ -137,7 +135,7 @@ function FarmaciaMock() {
     { atb: "Piperacilina + Tazobactam", int: "6/6 h", setor: "UTI Adulto", d: "D6 de 14" },
   ];
   return (
-    <Frame url="farmacia.hbp.com/antimicrobianos">
+    <Frame url="demo.local/farmacia/antimicrobianos">
       <div className="flex items-center justify-between">
         <div className="font-display text-base font-semibold">Antimicrobianos em uso</div>
         <div className="flex gap-1.5 text-[11px] text-muted-foreground">
@@ -170,14 +168,14 @@ function FarmaciaMock() {
 
 function MonitorMock() {
   const svcs = [
-    { n: "data-studio-api", mem: 78, st: "running" },
-    { n: "farmacia-backend", mem: 41, st: "running" },
-    { n: "nir-censo", mem: 33, st: "running" },
-    { n: "intranet-worker", mem: 0, st: "OOMKilled" },
+    { n: "app-alpha-api", mem: 78, st: "running" },
+    { n: "app-beta-web", mem: 41, st: "running" },
+    { n: "app-gamma-api", mem: 33, st: "running" },
+    { n: "app-delta-worker", mem: 0, st: "OOMKilled" },
   ];
   const bars = [32, 38, 35, 44, 52, 49, 61, 58, 66, 72, 69, 78];
   return (
-    <Frame url="monitor.hbplab/servicos">
+    <Frame url="demo.local/monitor/servicos">
       <div className="grid grid-cols-4 gap-2">
         {[
           ["CPU", "62%"],
