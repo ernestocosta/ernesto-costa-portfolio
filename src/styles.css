@@ -42,15 +42,15 @@
   --radius: 0.875rem;
 
   /* Premium dark palette */
-  --background: oklch(0.17 0.03 256);          /* #0F172A-ish */
-  --foreground: oklch(0.985 0 0);              /* #FFFFFF */
+  --background: oklch(0.17 0.03 256); /* #0F172A-ish */
+  --foreground: oklch(0.985 0 0); /* #FFFFFF */
 
   --card: oklch(0.21 0.03 256);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0.03 256);
   --popover-foreground: oklch(0.985 0 0);
 
-  --primary: oklch(0.58 0.21 264);             /* #2563EB */
+  --primary: oklch(0.58 0.21 264); /* #2563EB */
   --primary-foreground: oklch(0.99 0 0);
   --primary-glow: oklch(0.72 0.18 250);
 
@@ -58,7 +58,7 @@
   --secondary-foreground: oklch(0.985 0 0);
 
   --muted: oklch(0.24 0.03 256);
-  --muted-foreground: oklch(0.72 0.03 256);    /* #94A3B8 */
+  --muted-foreground: oklch(0.72 0.03 256); /* #94A3B8 */
 
   --accent: oklch(0.65 0.2 255);
   --accent-foreground: oklch(0.985 0 0);
@@ -72,7 +72,11 @@
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, oklch(0.58 0.21 264), oklch(0.72 0.18 250));
-  --gradient-hero: radial-gradient(60% 80% at 50% 0%, oklch(0.58 0.21 264 / 0.35) 0%, transparent 70%);
+  --gradient-hero: radial-gradient(
+    60% 80% at 50% 0%,
+    oklch(0.58 0.21 264 / 0.35) 0%,
+    transparent 70%
+  );
   --gradient-glass: linear-gradient(135deg, oklch(1 0 0 / 0.06), oklch(1 0 0 / 0.02));
 
   /* Shadows */
@@ -81,7 +85,9 @@
   --shadow-card: 0 8px 30px -10px oklch(0 0 0 / 0.5);
 }
 
-.dark { color-scheme: dark; }
+.dark {
+  color-scheme: dark;
+}
 
 /* Quando o cursor customizado (CustomCursor.tsx) está ativo, escondemos o
    cursor nativo do navegador em toda a página — inclusive em links e
@@ -93,8 +99,12 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -105,14 +115,31 @@
       radial-gradient(900px 500px at 10% 20%, oklch(0.72 0.18 250 / 0.12), transparent 60%);
     background-attachment: fixed;
   }
-  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 
-  ::selection { background: oklch(0.58 0.21 264 / 0.4); color: white; }
+  ::selection {
+    background: oklch(0.58 0.21 264 / 0.4);
+    color: white;
+  }
 
   /* Custom scrollbar */
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: oklch(0.17 0.03 256); }
-  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary), var(--primary-glow)); border-radius: 10px; }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.17 0.03 256);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary), var(--primary-glow));
+    border-radius: 10px;
+  }
 }
 
 @utility glass {
@@ -141,9 +168,15 @@
   color: transparent;
 }
 
-@utility shadow-glow { box-shadow: var(--shadow-glow); }
-@utility shadow-elegant { box-shadow: var(--shadow-elegant); }
-@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
 
 @utility grid-bg {
   background-image:
@@ -153,16 +186,43 @@
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0) }
-  50% { transform: translateY(-12px) }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 @keyframes pulse-glow {
-  0%,100% { box-shadow: 0 0 0 0 oklch(0.58 0.21 264 / 0.5) }
-  50% { box-shadow: 0 0 0 16px oklch(0.58 0.21 264 / 0) }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.58 0.21 264 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 16px oklch(0.58 0.21 264 / 0);
+  }
 }
-@keyframes blink { 50% { opacity: 0 } }
-@keyframes shimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
 
-@utility animate-float { animation: float 6s ease-in-out infinite; }
-@utility animate-pulse-glow { animation: pulse-glow 2.4s ease-out infinite; }
-@utility animate-blink { animation: blink 1s steps(1) infinite; }
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@utility animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-out infinite;
+}
+@utility animate-blink {
+  animation: blink 1s steps(1) infinite;
+}

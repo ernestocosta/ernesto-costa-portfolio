@@ -5,13 +5,9 @@ import { profile } from "@/data/profile";
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-24 sm:py-32">
+    <section id="certifications" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeader
-          kicker="Formação, Certificações & Conquistas"
-          title="Credenciais que sustentam a prática."
-          subtitle="Formação acadêmica, certificações técnicas e reconhecimentos que comprovam a atuação multidisciplinar."
-        />
+        <SectionHeader kicker="Formação e conquistas" title="Formação, certificação e prêmios." />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {profile.credentials.map((c, i) => (
             <motion.div

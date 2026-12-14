@@ -1,60 +1,111 @@
 import { motion } from "framer-motion";
+import { Database, ShieldCheck, Users, Cable, Layers } from "lucide-react";
+import type { SimpleIcon } from "simple-icons";
+import {
+  siReact,
+  siTypescript,
+  siTanstack,
+  siVite,
+  siTailwindcss,
+  siAngular,
+  siNodedotjs,
+  siExpress,
+  siPython,
+  siFastapi,
+  siPrisma,
+  siPostgresql,
+  siDocker,
+  siNginx,
+  siLinux,
+  siGitlab,
+} from "simple-icons";
 import { SectionHeader } from "./shared";
-import { Code2, Server, Boxes, Wrench, type LucideIcon } from "lucide-react";
 import { profile } from "@/data/profile";
 
-// Ícone exibido para cada grupo de tecnologias, por título.
-// Ajuste aqui se adicionar/renomear grupos em `profile.ts`.
-const groupIcons: Record<string, LucideIcon> = {
-  Frontend: Code2,
-  Backend: Server,
-  Infraestrutura: Boxes,
-  Ferramentas: Wrench,
+// Logos reais (simple-icons). Tecnologias sem logo no pacote usam um ícone genérico.
+const brand: Record<string, SimpleIcon> = {
+  React: siReact,
+  TypeScript: siTypescript,
+  "TanStack Start": siTanstack,
+  Vite: siVite,
+  "Tailwind CSS": siTailwindcss,
+  Angular: siAngular,
+  "Node.js": siNodedotjs,
+  Express: siExpress,
+  Python: siPython,
+  FastAPI: siFastapi,
+  Prisma: siPrisma,
+  PostgreSQL: siPostgresql,
+  Docker: siDocker,
+  Nginx: siNginx,
+  Linux: siLinux,
+  "GitLab CI/CD": siGitlab,
 };
+
+const generic: Record<string, typeof Database> = {
+  "Oracle (Soul MV)": Database,
+  "SQL Server (TOTVS RM)": Database,
+  Knex: Layers,
+  WebSocket: Cable,
+  Wazuh: ShieldCheck,
+  "Active Directory": Users,
+};
+
+// Logos muito escuros somem no fundo escuro: nesses casos desenha em branco.
+function readable(hex: string) {
+  const n = parseInt(hex, 16);
+  const r = (n >> 16) & 255,
+    g = (n >> 8) & 255,
+    b = n & 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 70 ? "#E5E7EB" : `#${hex}`;
+}
+
+function TechIcon({ name }: { name: string }) {
+  const icon = brand[name];
+  if (icon) {
+    return (
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill={readable(icon.hex)}>
+        <path d={icon.path} />
+      </svg>
+    );
+  }
+  const Icon = generic[name] ?? Layers;
+  return <Icon size={20} className="text-primary-glow" aria-hidden="true" />;
+}
 
 export default function Stack() {
   return (
-    <section id="stack" className="relative py-24 sm:py-32">
+    <section id="stack" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
-          kicker="Stack tecnológica"
-          title="Tecnologias consolidadas para soluções robustas."
-          subtitle="Desenvolvo aplicações utilizando tecnologias amplamente adotadas pelo mercado, priorizando estabilidade, escalabilidade e facilidade de manutenção em ambientes de produção"
+          kicker="Stack"
+          title="O que uso no dia a dia."
+          subtitle="Do formulário na tela até o container no servidor. O Oracle do Soul MV é a fonte de dados da maioria dos sistemas."
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {profile.stack.map((g, i) => {
-            const Icon = groupIcons[g.title] ?? Code2;
-            return (
-              <motion.div
-                key={g.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-                whileHover={{ y: -6 }}
-                className="group relative glass-strong rounded-2xl p-6 overflow-hidden"
-              >
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-primary/15 to-transparent" />
-                <div className="relative">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/30 to-primary-glow/20 grid place-items-center mb-4">
-                    <Icon size={22} className="text-primary-glow" />
-                  </div>
-                  <h3 className="font-display font-semibold text-xl">{g.title}</h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {g.items.map((it) => (
-                      <li
-                        key={it}
-                        className="flex items-center gap-2 text-base text-muted-foreground group-hover:text-foreground transition-colors"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" /> {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            );
-          })}
+          {profile.stack.map((g, i) => (
+            <motion.div
+              key={g.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.06, duration: 0.5 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+            >
+              <h3 className="font-display font-semibold text-xl">{g.title}</h3>
+              <ul className="mt-5 space-y-3">
+                {g.items.map((it) => (
+                  <li key={it} className="flex items-center gap-3 text-base">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] transition hover:bg-white/10">
+                      <TechIcon name={it} />
+                    </span>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

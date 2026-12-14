@@ -2,10 +2,36 @@
  * Arquivo central de configuração do portfólio.
  *
  * Tudo que aparece no site (nome, bio, projetos, links, experiência, stack,
- * especialidades, certificações, redes sociais, SEO...) é definido aqui.
+ * certificações, redes sociais, SEO...) é definido aqui.
  * Para atualizar o conteúdo do portfólio, edite apenas este arquivo — não é
  * necessário tocar nos componentes em `src/components/portfolio`.
  */
+
+/** Qual tela ilustrativa desenhar no card quando o projeto ainda não tem print */
+export type MockKind = "epro" | "plantao" | "farmacia" | "monitor";
+
+export type FeaturedProject = {
+  /** Etiqueta curta acima do título (setor ou área) */
+  area: string;
+  title: string;
+  /** Uma frase: o problema que o sistema resolve */
+  problem: string;
+  /** O que foi construído, em 2 a 3 itens */
+  built: string[];
+  /** Resultado / fato concreto */
+  outcome: string;
+  tech: string[];
+  github?: string;
+  live?: string;
+  /**
+   * Caminho de um print real do sistema dentro de /public
+   * (ex: "/projects/epro.webp"). Enquanto estiver vazio, o card mostra
+   * uma tela ilustrativa desenhada em código (ver ProjectMock.tsx).
+   * Use dados fictícios ou borrados nos prints.
+   */
+  image?: string;
+  mock: MockKind;
+};
 
 export type Project = {
   title: string;
@@ -13,19 +39,24 @@ export type Project = {
   tech: string[];
   github?: string;
   live?: string;
-  /** Classe Tailwind do gradiente decorativo do card (ex: "from-blue-500/30 to-cyan-400/20") */
-  accent: string;
+  /** Mostra o selo "coautoria" quando o sistema foi feito em parceria */
+  coauthor?: boolean;
+};
+
+export type ExperienceRole = {
+  role: string;
+  period: string;
 };
 
 export type ExperienceItem = {
   company: string;
-  role: string;
-  period: string;
+  roles: ExperienceRole[];
   bullets: string[];
 };
 
 export type StackGroup = {
   title: string;
+  /** Nomes que existem no mapa de ícones de Stack.tsx (ou caem no ícone genérico) */
   items: string[];
 };
 
@@ -40,6 +71,8 @@ export type Credential = {
   caption: string;
 };
 
+const gh = (repo: string) => `https://github.com/ernestocosta/${repo}`;
+
 export const profile = {
   /** Identidade */
   firstName: "Ernesto",
@@ -51,28 +84,29 @@ export const profile = {
   initials: "EC",
   role: "Full Stack Developer",
   subRole: "Engenheiro da Computação",
-  tagline:
-    "Desenvolvimento Full Stack com infraestrutura própria  do código ao deploy em containers, sempre com foco em performance e escalabilidade.",
-  availabilityBadge: "Disponível para novos projetos",
   avatarAlt: "Ernesto Bertoldo Brito Costa, Full Stack Developer",
 
-  /** Frases que aparecem no efeito de "digitação" do Hero */
-  typingRoles: ["Full Stack Developer", "Node.js Developer", "React Developer", "DevOps & Cloud"],
-
-  /** Selos flutuantes ao lado do avatar no Hero */
-  heroBadges: {
-    status: "Open to work",
-    stack: "React · Node · Docker",
+  /** Hero */
+  hero: {
+    eyebrow: "Ernesto Costa · Full Stack Developer",
+    titleLead: "Sistemas hospitalares,",
+    titleAccent: "do banco ao deploy.",
+    lead: "Desenvolvo os sistemas que o Hospital Beneficente Portuguesa do Pará usa todo dia: integrados ao Oracle Soul MV, empacotados em Docker e publicados nos servidores que eu mesmo administro.",
+    facts: [
+      { value: "15", label: "sistemas do HBP com código público" },
+      { value: "9", label: "integrados ao Oracle Soul MV" },
+      { value: "2 anos", label: "de desenvolvimento no HBP" },
+    ],
   },
 
-  /** SEO / metadados (usados em index.html) */
+  /** SEO / metadados (replicar em index.html) */
   seo: {
-    title: "Ernesto Bertoldo Brito Costa — Full Stack Developer | Docker & Cloud",
+    title: "Ernesto Costa — Full Stack Developer | Sistemas hospitalares do banco ao deploy",
     description:
-      "Portfólio de Ernesto Bertoldo Brito Costa, Desenvolvedor Full Stack com infraestrutura própria em Docker, Linux e PostgreSQL — do código ao deploy.",
-    ogTitle: "Ernesto Bertoldo Brito Costa — Full Stack Developer",
+      "Portfólio de Ernesto Bertoldo Brito Costa, Full Stack Developer no Hospital Beneficente Portuguesa do Pará: sistemas em React, Node.js e FastAPI integrados ao Oracle Soul MV, com deploy em Docker.",
+    ogTitle: "Ernesto Costa — Full Stack Developer",
     ogDescription:
-      "Desenvolvimento Full Stack com infraestrutura própria  do código ao deploy em containers.",
+      "Sistemas hospitalares integrados ao Oracle Soul MV, do banco ao deploy em Docker.",
     themeColor: "#0F172A",
   },
 
@@ -89,93 +123,194 @@ export const profile = {
   /** Links da navbar (precisam corresponder aos `id` das seções) */
   navLinks: [
     { id: "hero", label: "Início" },
+    { id: "projects", label: "Projetos" },
     { id: "about", label: "Sobre" },
     { id: "stack", label: "Stack" },
-    { id: "projects", label: "Projetos" },
     { id: "experience", label: "Experiência" },
-    { id: "github", label: "GitHub" },
     { id: "contact", label: "Contato" },
   ],
 
   /** Seção "Sobre" */
   about: {
     kicker: "Sobre mim",
-    title: "Full Stack, do código à infraestrutura.",
-    subtitle:
-      "Desenvolvimento completo de sistemas — interface, backend, banco de dados e a infraestrutura que os mantém no ar.",
+    title: "Engenheiro da Computação que gosta de ver o sistema rodando.",
     bio: [
-      "Sou Ernesto Bertoldo Brito Costa, Desenvolvedor Full Stack e Engenheiro da Computação. Gosto de pegar um sistema do zero e levar até produção: a tela que o usuário vê, o banco por trás dela e o servidor que mantém tudo no ar.",
-      "Atuo no Hospital Beneficente Portuguesa do Pará, desenvolvendo sistemas corporativos usados no dia a dia do hospital. No front uso React e TypeScript, no back Node.js e PostgreSQL, e cuido da infraestrutura com Docker, Nginx e Linux, monitorando os servidores com Wazuh. Sou formado em Engenharia da Computação pela CESUPA, estou terminando a pós em Full Stack Development pela FIAP e tenho certificação Cisco CCNAv7.",
-      "Fui reconhecido pelo Clube de Engenharia do Estado do Pará, fiquei em 2º lugar no Amazon Hacking e participei do programa SinapseBio. A saúde é onde mais aplico essa experiência hoje, mas o mesmo tipo de sistema  robusto, com infraestrutura própria  serve pra qualquer negócio que leve tecnologia a sério.",
+      "Sou Ernesto Bertoldo Brito Costa, Full Stack Developer e Engenheiro da Computação pela CESUPA. Gosto de pegar um sistema do zero e levar até produção: a tela que o usuário vê, o banco por trás dela e o servidor que mantém tudo no ar.",
+      "No HBP escrevo o front em React e TypeScript, o back em Node.js ou FastAPI, leio o prontuário e o faturamento direto do Oracle Soul MV e publico tudo em Docker com Nginx e CI/CD no GitLab. Os servidores são monitorados com Wazuh e com um painel de observabilidade que eu mesmo fiz.",
+      "Estou terminando a pós em Full Stack Development na FIAP e tenho certificação Cisco CCNAv7. Fiquei em 2º lugar no Amazon Hacking e fui destaque técnico pelo Clube de Engenharia do Estado do Pará.",
     ],
     stats: [
-      { label: "Sistemas em Produção", value: 10, suffix: "+" },
-      { label: "Tecnologias Dominadas", value: 15, suffix: "+" },
-      { label: "Usuários Impactados", value: 1000, suffix: "+" },
-      { label: "Certificações & Reconhecimentos", value: 4, suffix: "+" },
+      { label: "sistemas do HBP com código público", value: 15 },
+      { label: "integrados ao Oracle Soul MV", value: 9 },
+      { label: "anos desenvolvendo no HBP", value: 2 },
+      { label: "lugar no Amazon Hacking", value: 2, suffix: "º" },
     ] as StatItem[],
   },
 
-  /** Seção "Stack tecnológica" */
+  /** Seção "Stack" */
   stack: [
-    { title: "Frontend", items: ["React", "TypeScript", "Vite", "Tailwind"] },
-    { title: "Backend", items: ["Node.js", "Express", "PostgreSQL", "REST API"] },
-    { title: "Infraestrutura", items: ["Docker", "Linux", "Nginx", "GitHub"] },
-    { title: "Ferramentas", items: ["Git", "VS Code", "Figma", "Postman"] },
-  ] as StackGroup[],
-
-  /** Seção "Projetos" */
-  projects: [
     {
-      title: "Sistema de Farmácia Hospitalar",
-      description: "Controle de antibióticos, insumos, indicadores e dashboards hospitalares.",
-      tech: ["React", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
-      github: "https://github.com/ernestocosta/farmacia-hospitalar",
-      accent: "from-blue-500/30 to-cyan-400/20",
+      title: "Front-end",
+      items: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS", "Angular"],
     },
     {
+      title: "Back-end",
+      items: ["Node.js", "Express", "Python", "FastAPI", "Prisma", "WebSocket"],
+    },
+    { title: "Dados", items: ["Oracle (Soul MV)", "PostgreSQL", "SQL Server (TOTVS RM)", "Knex"] },
+    {
+      title: "Infra & DevOps",
+      items: ["Docker", "Nginx", "Linux", "GitLab CI/CD", "Wazuh", "Active Directory"],
+    },
+  ] as StackGroup[],
+
+  /**
+   * Projetos em destaque (cases). Para trocar a tela ilustrativa por um
+   * print real, salve a imagem em /public/projects e preencha `image`.
+   */
+  featured: [
+    {
+      area: "Oncologia",
+      title: "ePRO — reações adversas pós-quimioterapia",
+      problem:
+        "Depois da quimioterapia o paciente vai para casa, e uma reação grave só chegava à equipe quando ele voltava ao hospital.",
+      built: [
+        "A API lê a agenda de quimioterapia no Soul MV a cada 15 minutos e agenda um envio pelo WhatsApp 48 horas depois da sessão",
+        "O paciente responde o questionário no celular, sem login, e cada resposta é classificada em verde, amarelo ou vermelho",
+        "Alertas vermelhos chegam na hora para a enfermagem; nenhuma mensagem leva nome, CPF ou diagnóstico",
+      ],
+      outcome: "Em piloto na Oncologia do HBP, aberto como aba dentro do Sistema de Oncologia.",
+      tech: ["TanStack Start", "Node.js", "PostgreSQL", "WhatsApp", "Oracle"],
+      github: gh("bp-epro-oncologia"),
+      mock: "epro",
+    },
+    {
+      area: "Enfermagem",
+      title: "Passagem de plantão integrada ao prontuário",
+      problem:
+        "A passagem de plantão era feita em papel, no formulário FOR_GEF.02, copiando à mão dados que já estavam no prontuário.",
+      built: [
+        "Ao abrir a unidade, os pacientes internados vêm do Soul MV; o login usa o usuário e o cargo cadastrados no MV",
+        "Dieta, pele, dispositivos, riscos e NEWS chegam preenchidos a partir da SBAR e da prescrição, e a enfermeira confirma",
+        "Uma passagem por paciente por dia, com histórico e registro de quem alterou cada campo",
+      ],
+      outcome: "O formulário oficial da enfermagem virou digital, com auditoria de cada alteração.",
+      tech: ["React", "Node.js", "Prisma", "PostgreSQL", "Oracle"],
+      github: gh("hbp-passagem-plantao"),
+      mock: "plantao",
+    },
+    {
+      area: "Farmácia",
+      title: "Controle de antimicrobianos",
+      problem:
+        "O controle de antibióticos ficava numa planilha compartilhada, digitada à mão, com dados duplicados e sem saber quem mudou o quê.",
+      built: [
+        "O farmacêutico digita o atendimento e o sistema traz paciente, convênio e leito do Soul MV",
+        "Dispensação por setor e relatórios por período exportados em PDF e Excel",
+        "Perfis de acesso, auditoria por registro e backup diário do banco",
+      ],
+      outcome: "A planilha manual saiu de cena e o fechamento mensal virou um relatório filtrado.",
+      tech: ["React", "Node.js", "Express", "PostgreSQL", "Oracle"],
+      github: gh("hbp-farmacia"),
+      mock: "farmacia",
+    },
+    {
+      area: "Infraestrutura",
+      title: "HBPLab Monitor — observabilidade dos servidores",
+      problem:
+        "O servidor de aplicações roda cerca de 50 containers em 2 núcleos e menos de 2 GB de RAM; achar o sistema que travava tudo exigia SSH e comando por comando.",
+      built: [
+        "CPU, RAM, swap e disco do host, e CPU e memória de cada container em tempo real",
+        "Histórico por serviço a cada 30 segundos e diagnóstico de containers parados por falta de memória",
+        "Reinício de serviço e terminal no navegador, protegidos por token validado no back-end",
+      ],
+      outcome:
+        "Um painel só mostra qual sistema está pesando no servidor e permite agir sem abrir SSH.",
+      tech: ["TanStack Start", "Express", "Prisma", "WebSocket", "Docker"],
+      github: gh("hbplab-monitor"),
+      mock: "monitor",
+    },
+  ] as FeaturedProject[],
+
+  /** Demais projetos (lista compacta) */
+  projects: [
+    {
       title: "Sistema de Oncologia",
-      description: "Gerenciamento de protocolos e acompanhamento de pacientes oncológicos.",
-      tech: ["React", "Node.js", "PostgreSQL"],
-      github: "https://github.com/ernestocosta/Sistema-oncologico", // TODO: substituir pelo link real
-      accent: "from-violet-500/30 to-fuchsia-400/20",
+      description: "Pacientes, tratamentos, agenda e eventos adversos da Oncologia.",
+      tech: ["React", "Node.js", "Knex", "Oracle"],
+      github: gh("hbp-sistema-oncologia"),
+    },
+    {
+      title: "PRISM III",
+      description:
+        "Escore de mortalidade da UTI Pediátrica calculado dentro do prontuário (Soul MV).",
+      tech: ["React", "Node.js", "Oracle"],
+      github: gh("hbp-prism-iii"),
     },
     {
       title: "Portal Corporativo",
-      description: "Portal centralizado para acesso aos sistemas institucionais da empresa.",
-      tech: ["React", "PostgreSQL", "Docker", "Nginx"],
-      github: "https://github.com/ernestocosta/portal-intranet-corporativo", // TODO: substituir pelo link real
-      accent: "from-indigo-500/30 to-blue-400/20",
+      description: "Catálogo dos sistemas do hospital sincronizado com o Nginx e o DNS.",
+      tech: ["React", "Node.js", "PostgreSQL", "Nginx"],
+      github: gh("hbp-portal"),
     },
     {
-      title: "Sistema de Rastreamento Patrimonial",
-      description: "Rastreamento de equipamentos, movimentações e histórico completo de ativos.",
-      tech: ["React", "Node.js", "PostgreSQL", "Docker"],
-      github: "https://github.com/ernestocosta/patrimonio-ti", // TODO: substituir pelo link real
-      accent: "from-emerald-500/30 to-teal-400/20",
+      title: "Inventário de TI",
+      description: "Patrimônio de TI com GLPI, Active Directory, SNMP e mapa da rede.",
+      tech: ["React", "Node.js", "Prisma", "SNMP"],
+      github: gh("hbp-patrimonio-ti"),
     },
     {
-      title: "Gestão de Orçamentos Hospitalares",
+      title: "Central de Abastecimento Farmacêutico",
+      description: "Indicadores da CAF lidos do Soul MV, com permissões por módulo.",
+      tech: ["React", "Node.js", "Prisma", "Oracle"],
+      github: gh("hbp-caf"),
+    },
+    {
+      title: "Escala de Consultórios",
+      description: "Escala, uso e faturamento dos consultórios médicos.",
+      tech: ["TanStack Start", "PostgreSQL", "Oracle"],
+      github: gh("hbp-escala-medica"),
+    },
+    {
+      title: "Intranet",
       description:
-        "Sistema completo de controle de orçamentos cirúrgicos, devoluções e check-ups, com fluxo de aprovação por perfis e criptografia de valores sensíveis.",
-      tech: ["React", "Node.js", "PostgreSQL", "Recharts"],
-      github: "https://github.com/ernestocosta/gestao-orcamentos-hospitalares", // TODO: substituir pelo link real
-      accent: "from-amber-500/30 to-orange-400/20",
+        "Documentos por perfil, CMS, escala e comissões hospitalares, com login pelo AD.",
+      tech: ["React", "Express", "PostgreSQL", "LDAP"],
+      github: gh("hbp-intranet"),
     },
     {
-      title: "Plataforma de Vídeos Corporativos",
-      description: "Portal de vídeos e treinamentos com upload, categorização, comentários e painel administrativo.",
-      tech: ["Docker", "Linux", "Node.js", "PostgreSQL"],
-      github: "https://github.com/ernestocosta/corporate-video-hub", // TODO: substituir pelo link real
-      accent: "from-rose-500/30 to-red-400/20",
+      title: "Ramal Fácil",
+      description: "Lista telefônica interna com consulta pública e gestão pelo Active Directory.",
+      tech: ["TanStack Start", "PostgreSQL", "LDAP"],
+      github: gh("hbp-ramal"),
     },
     {
-      title: "Classificação de Vulnerabilidades com Wazuh (TCC)",
+      title: "BP Data Studio",
       description:
-        "API para processamento, organização e priorização de vulnerabilidades (CVEs) coletadas via SIEM Wazuh, com critérios de severidade e impacto operacional.",
-      tech: ["Python", "FastAPI", "Wazuh (SIEM)", "CVE/CVSS"],
-      github: "https://github.com/ernestocosta/-WZ-Risk-API",
-      accent: "from-cyan-500/30 to-sky-400/20",
+        "Plataforma de indicadores no estilo Power BI, com alertas por e-mail e WhatsApp.",
+      tech: ["FastAPI", "React", "PostgreSQL", "Oracle"],
+      github: gh("hbp-data-studio"),
+      coauthor: true,
+    },
+    {
+      title: "Orçamentos Cirúrgicos",
+      description: "Orçamentos, devoluções, CME e check-ups com fluxo de aprovação por perfil.",
+      tech: ["React", "Express", "Knex", "Oracle"],
+      github: gh("hbp-orcamento"),
+      coauthor: true,
+    },
+    {
+      title: "OPME Gestão",
+      description: "Estoque de OPME sincronizado com o Soul MV: lotes, rastreabilidade e alertas.",
+      tech: ["FastAPI", "React", "PostgreSQL"],
+      github: gh("hbp-opme-gestao"),
+      coauthor: true,
+    },
+    {
+      title: "WZ-Risk API (TCC)",
+      description: "Priorização de vulnerabilidades (CVEs) coletadas pelo SIEM Wazuh.",
+      tech: ["Python", "FastAPI", "Wazuh"],
+      github: gh("-WZ-Risk-API"),
     },
   ] as Project[],
 
@@ -183,48 +318,45 @@ export const profile = {
   experience: [
     {
       company: "Hospital Beneficente Portuguesa do Pará",
-      role: "Analista de TI / Desenvolvedor Full Stack",
-      period: "Fev/2026 – Atual",
+      roles: [
+        { role: "Full Stack Developer", period: "Set/2026 – Atual" },
+        { role: "Analista de TI", period: "Fev/2026 – Set/2026" },
+      ],
       bullets: [
-        "Desenvolvimento de sistemas corporativos e hospitalares",
-        "Infraestrutura e orquestração com Docker e Linux",
-        "Monitoramento de servidores e ambientes com Wazuh",
-        "Modelagem e administração de bancos de dados PostgreSQL",
-        "Dashboards estratégicos e indicadores em tempo real",
-        "Integração de sistemas hospitalares (MV / SoulMV)",
-        "Administração de servidores Linux e ambientes Nginx",
+        "Construí e mantenho mais de 10 sistemas em produção: farmácia, oncologia, enfermagem, patrimônio, portal corporativo e ramais",
+        "Integração com o Oracle Soul MV (prontuário, faturamento e estoque) só com leitura e login pelos usuários do MV",
+        "ePRO da Oncologia: acompanhamento de reações adversas pelo WhatsApp depois da quimioterapia",
+        "Integração para emissão de NFS-e entre o Soul MV e a SEFIN Belém (padrão ABRASF 2.03)",
+        "CI/CD no GitLab com runners próprios e deploy em Docker e Nginx nos servidores do hospital",
+        "Monitoramento dos servidores com Wazuh e com um painel próprio de observabilidade dos containers",
       ],
     },
     {
       company: "Hospital Beneficente Portuguesa do Pará",
-      role: "Desenvolvedor Back-end (Estágio)",
-      period: "Nov/2024 – Dez/2025",
+      roles: [{ role: "Desenvolvedor Back-end (Estágio)", period: "Nov/2024 – Dez/2025" }],
       bullets: [
-        "Atuação em sistema hospitalar MV, com foco na extração, organização e análise de dados operacionais",
-        "Desenvolvimento e manutenção de consultas SQL para relatórios internos",
-        "Apoio à integração de dados entre o MV e outros sistemas corporativos",
-        "Criação de rotinas automatizadas para otimização de processos",
+        "Consultas SQL no Soul MV para relatórios dos setores",
+        "Integração de dados entre o MV e outros sistemas do hospital",
+        "Rotinas automatizadas que tiraram etapas manuais dos processos",
       ],
     },
     {
       company: "CTIC — CESUPA",
-      role: "Estagiário de Tecnologia da Informação",
-      period: "Nov/2023 – Out/2024",
+      roles: [{ role: "Estagiário de Tecnologia da Informação", period: "Nov/2023 – Out/2024" }],
       bullets: [
-        "Suporte à infraestrutura de TI dos ambientes computacionais",
-        "Atendimento e resolução de chamados técnicos de hardware e software",
-        "Manutenção, configuração e padronização de equipamentos",
-        "Organização e controle de recursos tecnológicos dos setores acadêmicos",
+        "Suporte à infraestrutura de TI dos laboratórios e setores acadêmicos",
+        "Atendimento de chamados de hardware e software",
+        "Configuração e padronização de equipamentos",
       ],
     },
     {
       company: "Escritório de Engenharia — CESUPA",
-      role: "Estágio em Automação e Manutenção de Hardware",
-      period: "Jan/2021 – Nov/2023",
+      roles: [
+        { role: "Estágio em Automação e Manutenção de Hardware", period: "Jan/2021 – Nov/2023" },
+      ],
       bullets: [
-        "Manutenção e suporte a sistemas de automação e equipamentos eletrônicos",
-        "Montagem, testes e ajustes de circuitos eletrônicos para projetos educacionais",
-        "Suporte técnico em atividades de laboratório e projetos acadêmicos",
+        "Manutenção de sistemas de automação e equipamentos eletrônicos",
+        "Montagem e testes de circuitos para projetos educacionais",
       ],
     },
   ] as ExperienceItem[],
@@ -233,25 +365,22 @@ export const profile = {
   credentials: [
     { title: "Bacharelado em Engenharia da Computação", caption: "CESUPA" },
     { title: "Pós-graduação em Full Stack Development", caption: "FIAP · em andamento" },
-    { title: "Certificação Cisco CCNAv7", caption: "Redes & Infraestrutura" },
-    { title: "Presidente do CAENC", caption: "Liderança estudantil · Centro Acadêmico de Eng. da Computação" },
-    { title: "2º lugar — Amazon Hacking", caption: "Competição de hackathon" },
+    { title: "Certificação Cisco CCNAv7", caption: "Redes & infraestrutura" },
+    { title: "2º lugar — Amazon Hacking", caption: "Hackathon" },
     { title: "Destaque técnico", caption: "Clube de Engenharia do Estado do Pará" },
     { title: "Programa SinapseBio", caption: "Inovação tecnológica" },
-    { title: "Docker & Linux", caption: "Infraestrutura e deploy" },
-    { title: "Wazuh", caption: "Monitoramento de infraestrutura" },
-    { title: "PostgreSQL", caption: "Administração e performance" },
+    { title: "Presidente do CAENC", caption: "Centro Acadêmico de Eng. da Computação" },
   ] as Credential[],
 
-  /**
-   * Seção "GitHub stats": os números (repositórios, seguidores, stars,
-   * linguagens) agora são buscados ao vivo na API pública do GitHub pelo
-   * componente GitHubStats.tsx — não há mais dados fixos aqui.
-   */
+  /** Seção "Contato" */
+  contact: {
+    title: "Procurando um Full Stack que também cuida do deploy?",
+    subtitle: "Aberto a oportunidades e conversas sobre projetos. Respondo em até 24h.",
+  },
 
   /** Rodapé */
   footer: {
-    tagline: "Full Stack Developer · Docker & Cloud · Engenheiro da Computação",
+    tagline: "Full Stack Developer · Sistemas hospitalares · Engenheiro da Computação",
   },
 };
 

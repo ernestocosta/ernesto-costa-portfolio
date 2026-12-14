@@ -56,7 +56,7 @@ export default function Contact() {
     const subject = encodeURIComponent(`Contato do portfólio — ${name}`);
     const body = encodeURIComponent(`Nome: ${name}\nEmail: ${email}\n\n${message}`);
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      profile.social.email
+      profile.social.email,
     )}&su=${subject}&body=${body}`;
     window.open(gmailUrl, "_blank", "noopener,noreferrer");
     setTimeout(() => {
@@ -66,16 +66,16 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32">
+    <section id="contact" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
           kicker="Contato"
-          title="Vamos construir algo juntos."
-          subtitle="Aberto a oportunidades, parcerias e projetos desafiadores. Resposta em até 24h."
+          title={profile.contact.title}
+          subtitle={profile.contact.subtitle}
         />
 
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-6">
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             {contacts.map((c, i) => (
               <motion.a
                 key={c.label}

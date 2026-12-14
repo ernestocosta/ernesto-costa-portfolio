@@ -1,114 +1,165 @@
-import { useRef } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { SectionHeader } from "./shared";
-import { profile, type Project } from "@/data/profile";
+import ProjectMock from "./ProjectMock";
+import { profile, type FeaturedProject, type Project } from "@/data/profile";
 
-function ProjectCard({ p, i }: { p: Project; i: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translateZ(0)`;
-  };
-  const onLeave = () => {
-    const el = ref.current;
-    if (el) el.style.transform = "perspective(900px) rotateX(0) rotateY(0)";
-  };
-
+function FeaturedCase({ p, i }: { p: FeaturedProject; i: number }) {
+  const flip = i % 2 === 1;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: i * 0.06 }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      ref={ref}
-      className="group relative glass-strong rounded-3xl p-6 sm:p-7 overflow-hidden transition-transform duration-300 will-change-transform"
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6 }}
+      className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center"
     >
-      <div className={`absolute inset-0 opacity-30 bg-gradient-to-br ${p.accent}`} />
-      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      <div className="relative">
-        <div className="flex items-center justify-between">
-          <div className="text-sm uppercase tracking-[0.25em] text-primary-glow">
-            Projeto · 0{i + 1}
-          </div>
-          <div className="flex gap-2">
-            {p.github && (
-              <a
-                href={p.github}
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 grid place-items-center rounded-xl glass hover:bg-white/10 transition"
-                aria-label="GitHub"
-              >
-                <Github size={16} />
-              </a>
-            )}
-            {p.live && (
-              <a
-                href={p.live}
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 grid place-items-center rounded-xl glass hover:bg-white/10 transition"
-                aria-label="Ver projeto"
-              >
-                <ExternalLink size={16} />
-              </a>
-            )}
-          </div>
+      <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
+        <div className="flex items-center gap-3 text-sm">
+          <span className="font-mono text-primary-glow">0{i + 1}</span>
+          <span className="h-px w-8 bg-white/20" />
+          <span className="uppercase tracking-[0.2em] text-muted-foreground">{p.area}</span>
         </div>
+        <h3 className="mt-3 text-3xl sm:text-4xl font-display font-semibold leading-tight">
+          {p.title}
+        </h3>
+        <p className="mt-4 text-lg text-muted-foreground">{p.problem}</p>
 
-        <h3 className="mt-4 text-2xl sm:text-3xl font-display font-semibold">{p.title}</h3>
-        <p className="mt-2 text-base sm:text-lg text-muted-foreground">{p.description}</p>
+        <ul className="mt-5 space-y-2.5">
+          {p.built.map((b) => (
+            <li key={b} className="flex gap-3 text-base">
+              <Check size={18} className="mt-0.5 shrink-0 text-primary-glow" />
+              <span className="text-foreground/90">{b}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-5 border-l-2 border-primary pl-4 text-base text-foreground">{p.outcome}</p>
 
         <div className="mt-5 flex flex-wrap gap-2">
           {p.tech.map((t) => (
-            <span key={t} className="text-sm px-3 py-1.5 rounded-md glass text-muted-foreground">
+            <span
+              key={t}
+              className="text-sm px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-muted-foreground"
+            >
               {t}
             </span>
           ))}
         </div>
 
-        <div className="mt-6 flex gap-2">
-          {p.github ? (
+        <div className="mt-6 flex flex-wrap gap-5">
+          {p.github && (
             <a
               href={p.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-base font-medium text-primary-glow hover:text-foreground transition"
+              className="group inline-flex items-center gap-1.5 font-medium text-primary-glow hover:text-foreground transition"
             >
-              Ver Projeto <ExternalLink size={16} />
+              Ver código no GitHub
+              <ArrowUpRight
+                size={17}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </a>
-          ) : (
-            <span className="text-base text-muted-foreground">Sob NDA institucional</span>
+          )}
+          {p.live && (
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-1.5 font-medium text-primary-glow hover:text-foreground transition"
+            >
+              Abrir demo
+              <ArrowUpRight
+                size={17}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
           )}
         </div>
       </div>
-    </motion.div>
+
+      <div className={`relative min-w-0 ${flip ? "lg:order-1" : ""}`}>
+        <div
+          className="absolute -inset-6 rounded-[2rem] bg-primary/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative transition-transform duration-500 hover:-translate-y-1">
+          {p.image ? (
+            <img
+              src={p.image}
+              alt={`Tela do sistema ${p.title}`}
+              loading="lazy"
+              className="w-full rounded-2xl border border-white/10 shadow-elegant"
+            />
+          ) : (
+            <ProjectMock kind={p.mock} />
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+function ProjectRow({ p }: { p: Project }) {
+  const Tag = p.github ? "a" : "div";
+  return (
+    <Tag
+      {...(p.github ? { href: p.github, target: "_blank", rel: "noreferrer" } : {})}
+      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/[0.06]"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h4 className="font-display text-lg font-semibold leading-snug">{p.title}</h4>
+        {p.github && (
+          <ArrowUpRight
+            size={18}
+            className="mt-1 shrink-0 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-glow"
+          />
+        )}
+      </div>
+      <p className="mt-2 text-[15px] text-muted-foreground">{p.description}</p>
+      <div className="mt-auto pt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+        {p.tech.map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+        {p.coauthor && (
+          <span className="rounded border border-white/15 px-1.5 py-0.5 font-sans text-[11px]">
+            coautoria
+          </span>
+        )}
+      </div>
+    </Tag>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-24 sm:py-32">
+    <section id="projects" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
-          kicker="Projetos em destaque"
-          title="Projetos que estão rodando de verdade."
-          subtitle="Soluções desenvolvidas para ambientes reais, utilizadas diariamente por equipes hospitalares e projetadas para oferecer estabilidade, desempenho e confiabilidade."
+          kicker="Projetos"
+          title="Sistemas em produção num hospital de verdade."
+          subtitle="Quatro casos do Hospital Beneficente Portuguesa do Pará: o problema que existia, o que construí e o que mudou."
         />
 
-        <div className="grid md:grid-cols-2 gap-5">
-          {profile.projects.map((p, i) => (
-            <ProjectCard key={p.title} p={p} i={i} />
+        <div className="space-y-20 sm:space-y-28">
+          {profile.featured.map((p, i) => (
+            <FeaturedCase key={p.title} p={p} i={i} />
           ))}
+        </div>
+
+        <div className="mt-24">
+          <h3 className="font-display text-2xl sm:text-3xl font-semibold">
+            Outros sistemas no GitHub
+          </h3>
+          <p className="mt-2 text-muted-foreground">
+            Código publicado com autorização do hospital, sem segredos nem dados de pacientes.
+          </p>
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {profile.projects.map((p) => (
+              <ProjectRow key={p.title} p={p} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
