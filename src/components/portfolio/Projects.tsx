@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { SectionHeader } from "./shared";
 import ProjectMock from "./ProjectMock";
@@ -7,14 +6,8 @@ import { profile, type FeaturedProject, type Project } from "@/data/profile";
 function FeaturedCase({ p, i }: { p: FeaturedProject; i: number }) {
   const flip = i % 2 === 1;
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6 }}
-      className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center"
-    >
-      <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
+    <article data-case className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+      <div data-case-text className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
         <div className="flex items-center gap-3 text-sm">
           <span className="font-mono text-primary-glow">0{i + 1}</span>
           <span className="h-px w-8 bg-white/20" />
@@ -81,23 +74,26 @@ function FeaturedCase({ p, i }: { p: FeaturedProject; i: number }) {
 
       <div className={`relative min-w-0 ${flip ? "lg:order-1" : ""}`}>
         <div
+          data-case-glow
           className="absolute -inset-6 rounded-[2rem] bg-primary/15 blur-3xl"
           aria-hidden="true"
         />
-        <div className="relative transition-transform duration-500 hover:-translate-y-1">
-          {p.image ? (
-            <img
-              src={p.image}
-              alt={`Tela do sistema ${p.title}`}
-              loading="lazy"
-              className="w-full rounded-2xl border border-white/10 shadow-elegant"
-            />
-          ) : (
-            <ProjectMock kind={p.mock} />
-          )}
+        <div data-case-visual className="relative will-change-transform">
+          <div data-case-inner className="transition-transform duration-500 hover:-translate-y-1">
+            {p.image ? (
+              <img
+                src={p.image}
+                alt={`Tela do sistema ${p.title}`}
+                loading="lazy"
+                className="w-full rounded-2xl border border-white/10 shadow-elegant"
+              />
+            ) : (
+              <ProjectMock kind={p.mock} />
+            )}
+          </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -106,6 +102,7 @@ function ProjectRow({ p }: { p: Project }) {
   return (
     <Tag
       {...(p.github ? { href: p.github, target: "_blank", rel: "noreferrer" } : {})}
+      data-project-row
       className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/[0.06]"
     >
       <div className="flex items-start justify-between gap-3">

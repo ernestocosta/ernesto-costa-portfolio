@@ -8,7 +8,7 @@ import type { MockKind } from "@/data/profile";
 
 function Frame({ url, children }: { url: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[oklch(0.14_0.03_256)] shadow-elegant overflow-hidden">
+    <div className="rounded-2xl border border-white/10 bg-[color-mix(in_srgb,var(--background)_88%,black)] shadow-elegant overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />

@@ -9,12 +9,15 @@ import Contact from "./Contact";
 import Footer from "./Footer";
 import CustomCursor from "./CustomCursor";
 import BackgroundDecor from "./BackgroundDecor";
+import ScrollMotion from "./ScrollMotion";
+import PaletteSwitcher from "./PaletteSwitcher";
 
 export default function Portfolio() {
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
       <BackgroundDecor />
 
+      <ScrollMotion />
       <CustomCursor />
       <Navbar />
       <main>
@@ -27,6 +30,9 @@ export default function Portfolio() {
         <Contact />
       </main>
       <Footer />
+      {/* espaço para o seletor de paletas não cobrir o rodapé */}
+      <div className="h-20" aria-hidden="true" />
+      <PaletteSwitcher />
     </div>
   );
 }

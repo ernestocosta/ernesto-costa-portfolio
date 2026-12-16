@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 
 export function SectionHeader({
   kicker,
@@ -12,35 +12,24 @@ export function SectionHeader({
 }) {
   return (
     <div className="max-w-2xl mb-12">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+      <div
+        data-reveal
         className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs uppercase tracking-[0.25em] text-primary"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-primary" /> {kicker}
-      </motion.div>
+      </div>
       {title && (
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+        <h2
+          data-reveal-title
           className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient"
         >
           {title}
-        </motion.h2>
+        </h2>
       )}
       {subtitle && (
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="mt-4 text-muted-foreground text-lg sm:text-xl"
-        >
+        <p data-reveal className="mt-4 text-muted-foreground text-lg sm:text-xl">
           {subtitle}
-        </motion.p>
+        </p>
       )}
     </div>
   );

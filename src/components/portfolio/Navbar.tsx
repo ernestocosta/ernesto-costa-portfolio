@@ -42,7 +42,7 @@ export default function Navbar() {
           }`}
         >
           <button onClick={() => go("hero")} className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary-glow grid place-items-center font-display font-bold text-sm shadow-glow">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center font-display font-bold text-sm shadow-glow">
               {profile.initials}
             </div>
             <span className="hidden sm:block font-display font-semibold text-lg tracking-tight">
@@ -66,7 +66,7 @@ export default function Navbar() {
           <div className="hidden md:block">
             <button
               onClick={() => go("contact")}
-              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow px-4 py-2 text-base font-medium shadow-glow hover:opacity-95 transition"
+              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground px-4 py-2 text-base font-medium shadow-glow hover:opacity-95 transition"
             >
               Contato
             </button>

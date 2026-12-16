@@ -89,7 +89,7 @@ export default function Contact() {
                 whileHover={{ x: 4 }}
                 className="flex items-center gap-4 glass-strong rounded-2xl p-4 hover:bg-white/10 transition"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-glow grid place-items-center shadow-glow overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center shadow-glow overflow-hidden">
                   <img src={c.iconSrc} alt={c.label} className="w-7 h-7 object-contain" />
                 </div>
                 <div className="min-w-0">
@@ -161,7 +161,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow px-5 py-3.5 text-base font-medium shadow-glow hover:opacity-95 transition disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground px-5 py-3.5 text-base font-medium shadow-glow hover:opacity-95 transition disabled:opacity-60"
             >
               {sent ? (
                 <>

@@ -12,8 +12,12 @@ export default function Experience() {
           subtitle="Desde 2024 no Hospital Beneficente Portuguesa do Pará, antes na infraestrutura de TI da CESUPA."
         />
 
-        <div className="relative pl-6 sm:pl-10">
-          <div className="absolute left-2 sm:left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent" />
+        <div data-timeline className="relative pl-6 sm:pl-10">
+          <div className="absolute left-2 sm:left-4 top-0 bottom-0 w-px bg-white/10" />
+          <div
+            data-rail
+            className="absolute left-2 sm:left-4 top-0 bottom-0 w-px origin-top bg-gradient-to-b from-primary-glow via-primary to-primary/30"
+          />
 
           {profile.experience.map((it, i) => (
             <motion.div
