@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Database, ShieldCheck, Users, Cable, Layers } from "lucide-react";
+import { Database, Users, Cable, Layers } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import {
   siReact,
@@ -18,6 +18,7 @@ import {
   siNginx,
   siLinux,
   siGitlab,
+  siWhatsapp,
 } from "simple-icons";
 import { SectionHeader } from "./shared";
 import { profile } from "@/data/profile";
@@ -40,6 +41,7 @@ const brand: Record<string, SimpleIcon> = {
   Nginx: siNginx,
   Linux: siLinux,
   "GitLab CI/CD": siGitlab,
+  WhatsApp: siWhatsapp,
 };
 
 const generic: Record<string, typeof Database> = {
@@ -47,8 +49,7 @@ const generic: Record<string, typeof Database> = {
   "SQL Server (TOTVS RM)": Database,
   Knex: Layers,
   WebSocket: Cable,
-  Wazuh: ShieldCheck,
-  "Active Directory": Users,
+  "LDAP / AD": Users,
 };
 
 // Logos muito escuros somem no fundo escuro: nesses casos desenha em branco.
@@ -79,8 +80,8 @@ export default function Stack() {
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
           kicker="Stack"
-          title="O que uso no dia a dia."
-          subtitle="Do formulário na tela até o container no servidor. O Oracle do Soul MV é a fonte de dados da maioria dos sistemas."
+          title="Ferramentas que uso para entregar."
+          subtitle="React e TypeScript no front, Node.js e FastAPI no back, PostgreSQL como banco e o Oracle do Soul MV como principal integração."
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

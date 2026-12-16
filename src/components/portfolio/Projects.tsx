@@ -27,7 +27,24 @@ function FeaturedCase({ p, i }: { p: FeaturedProject; i: number }) {
           ))}
         </ul>
 
-        <p className="mt-5 border-l-2 border-primary pl-4 text-base text-foreground">{p.outcome}</p>
+        <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary-glow">
+            Decisões técnicas
+          </p>
+          <ul className="mt-3 space-y-2">
+            {p.decisions.map((d) => (
+              <li key={d} className="flex gap-3 text-[15px] leading-relaxed text-foreground/85">
+                <span className="mt-[0.6em] h-px w-3 shrink-0 bg-primary" aria-hidden="true" />
+                {d}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="mt-5 border-l-2 border-primary pl-4 text-base text-foreground">
+          <span className="font-medium text-primary-glow">Resultado: </span>
+          {p.outcome}
+        </p>
 
         <div className="mt-5 flex flex-wrap gap-2">
           {p.tech.map((t) => (
@@ -137,7 +154,7 @@ export default function Projects() {
         <SectionHeader
           kicker="Projetos"
           title="Sistemas em produção num hospital de verdade."
-          subtitle="Quatro casos do Hospital Beneficente Portuguesa do Pará: o problema que existia, o que construí e o que mudou."
+          subtitle="Quatro casos do Hospital Beneficente Portuguesa do Pará: o problema, o que construí, as decisões técnicas e o resultado."
         />
 
         <div className="space-y-20 sm:space-y-28">

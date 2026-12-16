@@ -8,8 +8,8 @@ export default function Experience() {
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
           kicker="Experiência"
-          title="Do suporte de TI ao desenvolvimento full stack."
-          subtitle="Desde 2024 no Hospital Beneficente Portuguesa do Pará, antes na infraestrutura de TI da CESUPA."
+          title="Dois anos entregando software em produção."
+          subtitle="Desde 2024 no Hospital Beneficente Portuguesa do Pará: do estágio em back-end a full stack responsável pelos sistemas."
         />
 
         <div data-timeline className="relative pl-6 sm:pl-10">
