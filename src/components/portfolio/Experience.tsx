@@ -29,7 +29,10 @@ export default function Experience() {
               className="relative pb-8"
             >
               <span className="absolute -left-[1.4rem] sm:-left-[2.2rem] top-2 w-4 h-4 rounded-full bg-gradient-to-br from-primary to-primary-glow shadow-glow" />
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+              <div
+                data-spotlight
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+              >
                 <div className="space-y-1">
                   {it.roles.map((r, j) => (
                     <div key={r.role} className="flex flex-wrap items-baseline gap-x-3">

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -23,6 +24,96 @@ export default function ScrollMotion() {
         const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
         if (!motion) return;
 
+        // Rolagem suave (Lenis) sincronizada com o ScrollTrigger
+        const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
+        lenis.on("scroll", ScrollTrigger.update);
+        const raf = (time: number) => lenis.raf(time * 1000);
+        gsap.ticker.add(raf);
+        gsap.ticker.lagSmoothing(0);
+        // Links internos (#projects etc.) passam pelo Lenis
+        const onAnchor = (e: MouseEvent) => {
+          const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+          if (!a) return;
+          const id = a.getAttribute("href")!.slice(1);
+          const target = id && document.getElementById(id);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+          }
+        };
+        document.addEventListener("click", onAnchor, true);
+
+        // Faixa de tecnologias: anda sozinha e reage à velocidade do scroll
+        const track = document.querySelector<HTMLElement>("[data-marquee]");
+        let marquee: gsap.core.Tween | undefined;
+        if (track) {
+          marquee = gsap.to(track, { xPercent: -50, duration: 38, ease: "none", repeat: -1 });
+          const skew = gsap.quickTo(track, "skewX", { duration: 0.6, ease: "power3" });
+          ScrollTrigger.create({
+            trigger: track,
+            start: "top bottom",
+            end: "bottom top",
+            onUpdate: (self) => {
+              const v = self.getVelocity();
+              const speed = 1 + Math.min(Math.abs(v) / 400, 4);
+              gsap.to(marquee!, {
+                timeScale: v < 0 ? -speed : speed,
+                duration: 0.3,
+                overwrite: true,
+              });
+              skew(gsap.utils.clamp(-8, 8, v / -250));
+            },
+          });
+        }
+
+        // Aurora do hero desce mais devagar que o conteúdo
+        gsap.utils.toArray<HTMLElement>("[data-parallax-layer]").forEach((layer, i) => {
+          gsap.to(layer, {
+            yPercent: i % 2 ? 40 : 25,
+            ease: "none",
+            scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+          });
+        });
+
+        // Hero se afasta ao rolar: título sobe e some devagar
+        gsap.fromTo(
+          "[data-hero-content]",
+          { y: 0, opacity: 1 },
+          {
+            y: -120,
+            opacity: 0.1,
+            ease: "none",
+            scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+          },
+        );
+
+        // "Sobre": o primeiro parágrafo acende palavra por palavra
+        const hl: SplitText[] = [];
+        gsap.utils.toArray<HTMLElement>("[data-highlight]").forEach((p) => {
+          const split = SplitText.create(p, { type: "words" });
+          hl.push(split);
+          gsap.fromTo(
+            split.words,
+            { opacity: 0.18 },
+            {
+              opacity: 1,
+              ease: "none",
+              stagger: 0.1,
+              scrollTrigger: { trigger: p, start: "top 80%", end: "bottom 45%", scrub: 1 },
+            },
+          );
+        });
+
+        // Brilho que segue o mouse nos cards
+        const onPointer = (e: PointerEvent) => {
+          const card = (e.target as HTMLElement).closest<HTMLElement>("[data-spotlight]");
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        };
+        document.addEventListener("pointermove", onPointer, { passive: true });
+
         // Barra de progresso de leitura no topo
         gsap.to("[data-progress]", {
           scaleX: 1,
@@ -41,9 +132,11 @@ export default function ScrollMotion() {
           splits.push(split);
           gsap.from(split.lines, {
             yPercent: 110,
-            duration: 1.1,
+            rotate: 2,
+            filter: "blur(6px)",
+            duration: 1.2,
             ease: "expo.out",
-            stagger: 0.1,
+            stagger: 0.11,
             scrollTrigger: { trigger: title, start: "top 85%", once: true },
           });
         });
@@ -145,7 +238,15 @@ export default function ScrollMotion() {
         // Fontes mudam a quebra de linha: recalcula depois que carregam
         document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
-        return () => splits.forEach((s) => s.revert());
+        return () => {
+          splits.forEach((s) => s.revert());
+          hl.forEach((s) => s.revert());
+          marquee?.kill();
+          gsap.ticker.remove(raf);
+          document.removeEventListener("click", onAnchor, true);
+          document.removeEventListener("pointermove", onPointer);
+          lenis.destroy();
+        };
       },
     );
 

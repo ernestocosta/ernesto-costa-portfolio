@@ -35,9 +35,10 @@ export default function About() {
             {bio.map((paragraph, i) => (
               <p
                 key={i}
+                data-highlight={i === 0 ? "" : undefined}
                 className={
                   i === 0
-                    ? "text-xl sm:text-2xl leading-relaxed text-foreground"
+                    ? "text-2xl sm:text-3xl leading-[1.35] tracking-[-0.02em] text-foreground"
                     : "text-lg leading-relaxed text-muted-foreground"
                 }
               >

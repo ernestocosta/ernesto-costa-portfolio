@@ -103,6 +103,7 @@ function ProjectRow({ p }: { p: Project }) {
     <Tag
       {...(p.github ? { href: p.github, target: "_blank", rel: "noreferrer" } : {})}
       data-project-row
+      data-spotlight
       className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/[0.06]"
     >
       <div className="flex items-start justify-between gap-3">

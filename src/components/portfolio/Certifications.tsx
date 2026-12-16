@@ -17,6 +17,7 @@ export default function Certifications() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
               whileHover={{ y: -4 }}
+              data-spotlight
               className="group glass-strong rounded-2xl p-5 flex items-center gap-3 hover:bg-white/10 transition"
             >
               <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/30 to-primary-glow/20 grid place-items-center group-hover:scale-110 transition shrink-0">

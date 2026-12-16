@@ -14,20 +14,23 @@ export function SectionHeader({
     <div className="max-w-2xl mb-12">
       <div
         data-reveal
-        className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs uppercase tracking-[0.25em] text-primary"
+        className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-primary"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-primary" /> {kicker}
       </div>
       {title && (
         <h2
           data-reveal-title
-          className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient"
+          className="mt-5 text-4xl sm:text-5xl lg:text-[4.25rem] font-semibold leading-[1.02] tracking-[-0.045em] text-gradient"
         >
           {title}
         </h2>
       )}
       {subtitle && (
-        <p data-reveal className="mt-4 text-muted-foreground text-lg sm:text-xl">
+        <p
+          data-reveal
+          className="mt-5 max-w-[60ch] text-muted-foreground text-lg sm:text-xl leading-relaxed"
+        >
           {subtitle}
         </p>
       )}

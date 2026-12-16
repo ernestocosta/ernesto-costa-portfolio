@@ -10,6 +10,7 @@ import Footer from "./Footer";
 import CustomCursor from "./CustomCursor";
 import BackgroundDecor from "./BackgroundDecor";
 import ScrollMotion from "./ScrollMotion";
+import Marquee from "./Marquee";
 import PaletteSwitcher from "./PaletteSwitcher";
 
 export default function Portfolio() {
@@ -18,10 +19,12 @@ export default function Portfolio() {
       <BackgroundDecor />
 
       <ScrollMotion />
+      <div className="grain" aria-hidden="true" />
       <CustomCursor />
       <Navbar />
       <main>
         <Hero />
+        <Marquee />
         <Projects />
         <About />
         <Stack />

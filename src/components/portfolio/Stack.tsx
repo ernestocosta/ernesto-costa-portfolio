@@ -91,6 +91,7 @@ export default function Stack() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06, duration: 0.5 }}
+              data-spotlight
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
             >
               <h3 className="font-display font-semibold text-xl">{g.title}</h3>

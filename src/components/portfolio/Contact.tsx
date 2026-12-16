@@ -87,6 +87,7 @@ export default function Contact() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
                 whileHover={{ x: 4 }}
+                data-spotlight
                 className="flex items-center gap-4 glass-strong rounded-2xl p-4 hover:bg-white/10 transition"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center shadow-glow overflow-hidden">

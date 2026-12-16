@@ -136,6 +136,18 @@ export default function Hero() {
         className="absolute inset-0"
         style={{ background: "var(--gradient-hero)" }}
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          data-parallax-layer
+          className="aurora aurora-a left-[-10%] top-[5%] h-[45vw] w-[45vw] max-h-[620px] max-w-[620px]"
+          style={{ background: "var(--primary)" }}
+        />
+        <div
+          data-parallax-layer
+          className="aurora aurora-b right-[-12%] top-[35%] h-[38vw] w-[38vw] max-h-[520px] max-w-[520px] opacity-40"
+          style={{ background: "var(--primary-glow)" }}
+        />
+      </div>
       <div
         data-hero-spot
         aria-hidden="true"
@@ -147,7 +159,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4">
+      <div data-hero-content className="relative mx-auto w-full max-w-6xl px-4">
         <div
           data-hero-eyebrow
           className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-muted-foreground"
@@ -160,18 +172,18 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1 className="mt-6 max-w-4xl text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.02] tracking-tight">
+        <h1 className="mt-6 max-w-5xl text-[clamp(3rem,8.2vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
           <span data-title-lead className="text-gradient">
             {hero.titleLead}
           </span>{" "}
-          <span data-title-accent className="text-gradient-primary">
+          <span data-title-accent className="serif-accent text-gradient-primary pr-[0.08em]">
             {hero.titleAccent}
           </span>
         </h1>
 
         <p
           data-hero-lead
-          className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted-foreground"
+          className="mt-8 max-w-[58ch] text-lg sm:text-xl leading-[1.65] text-muted-foreground"
         >
           {hero.lead}
         </p>
