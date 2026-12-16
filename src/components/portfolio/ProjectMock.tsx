@@ -8,7 +8,7 @@ import type { MockKind } from "@/data/profile";
 
 function Frame({ url, children }: { url: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[oklch(0.14_0.03_256)] shadow-elegant overflow-hidden">
+    <div className="rounded-2xl border border-white/10 bg-[#0d1110] shadow-[0_30px_80px_-30px_rgb(0_0_0_/_0.7)] overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
@@ -55,8 +55,12 @@ function EproMock() {
       <div className="flex items-center justify-between">
         <div className="font-display text-base font-semibold">Alertas da enfermagem</div>
         <div className="flex gap-1.5 text-[11px]">
-          <span className={`rounded-full border px-2 py-0.5 ${risk.red}`}>1 vermelho</span>
-          <span className={`rounded-full border px-2 py-0.5 ${risk.yellow}`}>2 amarelos</span>
+          <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 ${risk.red}`}>
+            1 vermelho
+          </span>
+          <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 ${risk.yellow}`}>
+            2 amarelos
+          </span>
         </div>
       </div>
       <div className="mt-4 space-y-2">

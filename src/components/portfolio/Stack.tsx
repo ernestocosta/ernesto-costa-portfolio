@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Database, ShieldCheck, Users, Cable, Layers } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import {
@@ -51,13 +50,13 @@ const generic: Record<string, typeof Database> = {
   "Active Directory": Users,
 };
 
-// Logos muito escuros somem no fundo escuro: nesses casos desenha em branco.
+// Logos muito claros somem no papel: nesses casos desenha em grafite.
 function readable(hex: string) {
   const n = parseInt(hex, 16);
   const r = (n >> 16) & 255,
     g = (n >> 8) & 255,
     b = n & 255;
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 70 ? "#E5E7EB" : `#${hex}`;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 200 ? "#121614" : `#${hex}`;
 }
 
 function TechIcon({ name }: { name: string }) {
@@ -70,41 +69,42 @@ function TechIcon({ name }: { name: string }) {
     );
   }
   const Icon = generic[name] ?? Layers;
-  return <Icon size={20} className="text-primary-glow" aria-hidden="true" />;
+  return <Icon size={20} className="text-primary" aria-hidden="true" />;
 }
 
 export default function Stack() {
   return (
-    <section id="stack" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4">
+    <section id="stack" className="py-24 sm:py-32">
+      <div className="wrap">
         <SectionHeader
+          index="04"
           kicker="Stack"
-          title="O que uso no dia a dia."
-          subtitle="Do formulário na tela até o container no servidor. O Oracle do Soul MV é a fonte de dados da maioria dos sistemas."
+          title="Da tela ao container."
+          subtitle="O Oracle do Soul MV é a fonte de dados da maioria dos sistemas; o resto é o que uso para levar cada um até produção."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-14 border-t border-rule">
           {profile.stack.map((g, i) => (
-            <motion.div
+            <div
               key={g.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.5 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              className="grid gap-5 border-b border-rule py-7 md:grid-cols-[14rem_1fr] md:items-center"
             >
-              <h3 className="font-display font-semibold text-xl">{g.title}</h3>
-              <ul className="mt-5 space-y-3">
+              <h3 className="flex items-baseline gap-3 text-2xl font-semibold">
+                <span className="font-mono text-sm font-normal text-primary">L{i + 1}</span>
+                {g.title}
+              </h3>
+              <ul className="flex flex-wrap gap-2.5">
                 {g.items.map((it) => (
-                  <li key={it} className="flex items-center gap-3 text-base">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] transition hover:bg-white/10">
-                      <TechIcon name={it} />
-                    </span>
+                  <li
+                    key={it}
+                    className="inline-flex min-h-11 items-center gap-2.5 rounded-md border border-border bg-background px-3.5 text-[15px] transition hover:-translate-y-0.5 hover:border-rule hover:bg-surface"
+                  >
+                    <TechIcon name={it} />
                     {it}
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

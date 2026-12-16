@@ -107,7 +107,7 @@ export const profile = {
     ogTitle: "Ernesto Costa — Full Stack Developer",
     ogDescription:
       "Sistemas hospitalares integrados ao Oracle Soul MV, do banco ao deploy em Docker.",
-    themeColor: "#0F172A",
+    themeColor: "#F3F0E8",
   },
 
   /** Redes sociais e contato — altere aqui para atualizar em todo o site */

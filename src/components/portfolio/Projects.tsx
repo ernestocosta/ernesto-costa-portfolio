@@ -1,167 +1,221 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "./shared";
 import ProjectMock from "./ProjectMock";
-import { profile, type FeaturedProject, type Project } from "@/data/profile";
+import { profile, type FeaturedProject } from "@/data/profile";
 
-function FeaturedCase({ p, i }: { p: FeaturedProject; i: number }) {
-  const flip = i % 2 === 1;
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6 }}
-      className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center"
-    >
-      <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
-        <div className="flex items-center gap-3 text-sm">
-          <span className="font-mono text-primary-glow">0{i + 1}</span>
-          <span className="h-px w-8 bg-white/20" />
-          <span className="uppercase tracking-[0.2em] text-muted-foreground">{p.area}</span>
-        </div>
-        <h3 className="mt-3 text-3xl sm:text-4xl font-display font-semibold leading-tight">
-          {p.title}
-        </h3>
-        <p className="mt-4 text-lg text-muted-foreground">{p.problem}</p>
-
-        <ul className="mt-5 space-y-2.5">
-          {p.built.map((b) => (
-            <li key={b} className="flex gap-3 text-base">
-              <Check size={18} className="mt-0.5 shrink-0 text-primary-glow" />
-              <span className="text-foreground/90">{b}</span>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-5 border-l-2 border-primary pl-4 text-base text-foreground">{p.outcome}</p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {p.tech.map((t) => (
-            <span
-              key={t}
-              className="text-sm px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-muted-foreground"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-5">
-          {p.github && (
-            <a
-              href={p.github}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 font-medium text-primary-glow hover:text-foreground transition"
-            >
-              Ver código no GitHub
-              <ArrowUpRight
-                size={17}
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
-          )}
-          {p.live && (
-            <a
-              href={p.live}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 font-medium text-primary-glow hover:text-foreground transition"
-            >
-              Abrir demo
-              <ArrowUpRight
-                size={17}
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
-          )}
-        </div>
-      </div>
-
-      <div className={`relative min-w-0 ${flip ? "lg:order-1" : ""}`}>
-        <div
-          className="absolute -inset-6 rounded-[2rem] bg-primary/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="relative transition-transform duration-500 hover:-translate-y-1">
-          {p.image ? (
-            <img
-              src={p.image}
-              alt={`Tela do sistema ${p.title}`}
-              loading="lazy"
-              className="w-full rounded-2xl border border-white/10 shadow-elegant"
-            />
-          ) : (
-            <ProjectMock kind={p.mock} />
-          )}
-        </div>
-      </div>
-    </motion.article>
+function Visual({ p }: { p: FeaturedProject }) {
+  return p.image ? (
+    <img
+      src={p.image}
+      alt={`Tela do sistema ${p.title}`}
+      loading="lazy"
+      className="w-full rounded-2xl border border-white/10"
+    />
+  ) : (
+    <ProjectMock kind={p.mock} />
   );
 }
 
-function ProjectRow({ p }: { p: Project }) {
-  const Tag = p.github ? "a" : "div";
+function Case({
+  p,
+  i,
+  setRef,
+}: {
+  p: FeaturedProject;
+  i: number;
+  setRef: (el: HTMLElement | null) => void;
+}) {
   return (
-    <Tag
-      {...(p.github ? { href: p.github, target: "_blank", rel: "noreferrer" } : {})}
-      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/[0.06]"
+    <article
+      ref={setRef}
+      data-index={i}
+      className="min-w-0 border-t border-rule py-12 lg:flex lg:min-h-[88svh] lg:flex-col lg:justify-center lg:py-16"
     >
-      <div className="flex items-start justify-between gap-3">
-        <h4 className="font-display text-lg font-semibold leading-snug">{p.title}</h4>
+      <p className="label-mono flex items-center gap-3">
+        <span className="text-primary">Caso 0{i + 1}</span>
+        <span className="h-px w-6 bg-rule" aria-hidden="true" />
+        {p.area}
+      </p>
+      <h3 className="mt-4 text-3xl sm:text-4xl font-semibold leading-[1.08]">{p.title}</h3>
+
+      <div className="mt-7 lg:hidden">
+        <Visual p={p} />
+      </div>
+
+      <dl className="mt-7 space-y-6">
+        <div>
+          <dt className="label-mono">Problema</dt>
+          <dd className="mt-2 text-lg leading-relaxed text-foreground/90">{p.problem}</dd>
+        </div>
+        <div>
+          <dt className="label-mono">O que construí</dt>
+          <dd className="mt-2">
+            <ul className="space-y-2.5">
+              {p.built.map((b) => (
+                <li key={b} className="flex gap-3 leading-relaxed text-foreground/85">
+                  <span className="mt-[0.7em] h-px w-3 shrink-0 bg-primary" aria-hidden="true" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt className="label-mono">Resultado</dt>
+          <dd className="mt-2 font-display text-xl font-medium leading-snug text-primary">
+            {p.outcome}
+          </dd>
+        </div>
+      </dl>
+
+      <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <span className="font-mono text-xs text-muted-foreground">{p.tech.join(" · ")}</span>
         {p.github && (
-          <ArrowUpRight
-            size={18}
-            className="mt-1 shrink-0 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-glow"
-          />
+          <a
+            href={p.github}
+            target="_blank"
+            rel="noreferrer"
+            className="group ml-auto inline-flex min-h-11 items-center gap-1.5 font-medium text-foreground"
+          >
+            <span className="link-draw">Ver código</span>
+            <ArrowUpRight
+              size={17}
+              className="text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
         )}
       </div>
-      <p className="mt-2 text-[15px] text-muted-foreground">{p.description}</p>
-      <div className="mt-auto pt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
-        {p.tech.map((t) => (
-          <span key={t}>{t}</span>
+    </article>
+  );
+}
+
+function Featured() {
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="mt-14 grid gap-x-16 lg:grid-cols-[1.1fr_1fr]">
+      {/* Tela fixa no desktop: troca conforme o caso que está no meio da tela */}
+      <div className="hidden lg:block">
+        <div className="sticky top-[calc(50svh-15rem)]">
+          <div className="grid items-start">
+            {profile.featured.map((p, i) => (
+              <div
+                key={p.title}
+                aria-hidden={active !== i}
+                className={`[grid-area:1/1] transition-[opacity,transform] duration-500 ease-out ${active === i ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-3"}`}
+              >
+                <Visual p={p} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center gap-3 font-mono text-xs text-muted-foreground">
+            {profile.featured.map((p, i) => (
+              <span key={p.title} className="flex items-center gap-3">
+                <span
+                  className={`h-0.5 transition-all duration-500 ${
+                    active === i ? "w-10 bg-primary" : "w-4 bg-rule"
+                  }`}
+                />
+                <span className={active === i ? "text-foreground" : ""}>0{i + 1}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        {profile.featured.map((p, i) => (
+          <Case key={p.title} p={p} i={i} setRef={(el) => (refs.current[i] = el)} />
         ))}
-        {p.coauthor && (
-          <span className="rounded border border-white/15 px-1.5 py-0.5 font-sans text-[11px]">
-            coautoria
-          </span>
-        )}
       </div>
-    </Tag>
+    </div>
+  );
+}
+
+function OtherSystems() {
+  return (
+    <section id="more" className="py-24 sm:py-32">
+      <div className="wrap">
+        <SectionHeader
+          index="02"
+          kicker="Mais sistemas"
+          title="Outros 12 no GitHub."
+          subtitle="Código publicado com autorização do hospital, sem segredos nem dados de pacientes."
+        />
+        <ol className="mt-14 grid border-t border-rule md:grid-cols-2 md:gap-x-16">
+          {profile.projects.map((p, i) => (
+            <li key={p.title} className="border-b border-rule">
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noreferrer"
+                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-3 py-6"
+              >
+                <span className="font-mono text-sm text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="font-display text-xl font-semibold transition-colors group-hover:text-primary">
+                      {p.title}
+                    </span>
+                    {p.coauthor && (
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                        coautoria
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-1.5 block text-[15px] leading-relaxed text-muted-foreground">
+                    {p.description}
+                  </span>
+                  <span className="mt-2 block font-mono text-xs text-muted-foreground">
+                    {p.tech.join(" · ")}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={20}
+                  aria-hidden="true"
+                  className="text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4">
-        <SectionHeader
-          kicker="Projetos"
-          title="Sistemas em produção num hospital de verdade."
-          subtitle="Quatro casos do Hospital Beneficente Portuguesa do Pará: o problema que existia, o que construí e o que mudou."
-        />
-
-        <div className="space-y-20 sm:space-y-28">
-          {profile.featured.map((p, i) => (
-            <FeaturedCase key={p.title} p={p} i={i} />
-          ))}
+    <>
+      <section id="projects" className="ink py-24 sm:py-32">
+        <div className="wrap">
+          <SectionHeader
+            index="01"
+            kicker="Projetos"
+            title="Sistemas em produção num hospital de verdade."
+            subtitle="Quatro casos do Hospital Beneficente Portuguesa do Pará: o problema, o que construí e o que mudou."
+          />
+          <Featured />
         </div>
-
-        <div className="mt-24">
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold">
-            Outros sistemas no GitHub
-          </h3>
-          <p className="mt-2 text-muted-foreground">
-            Código publicado com autorização do hospital, sem segredos nem dados de pacientes.
-          </p>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {profile.projects.map((p) => (
-              <ProjectRow key={p.title} p={p} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+      <OtherSystems />
+    </>
   );
 }
