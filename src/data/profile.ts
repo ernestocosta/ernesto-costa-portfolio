@@ -326,7 +326,7 @@ export const profile = {
         "Construí e mantenho mais de 10 sistemas em produção: farmácia, oncologia, enfermagem, patrimônio, portal corporativo e ramais",
         "Integração com o Oracle Soul MV (prontuário, faturamento e estoque) só com leitura e login pelos usuários do MV",
         "ePRO da Oncologia: acompanhamento de reações adversas pelo WhatsApp depois da quimioterapia",
-        "Integração para emissão de NFS-e entre o Soul MV e a SEFIN Belém (padrão ABRASF 2.03)",
+        "Portal de NFS-e em equipe (Soul MV e SEFIN Belém, ABRASF 2.03): pipeline de testes e deploy",
         "CI/CD no GitLab com runners próprios e deploy em Docker e Nginx nos servidores do hospital",
         "Monitoramento dos servidores com Wazuh e com um painel próprio de observabilidade dos containers",
       ],
