@@ -19,5 +19,7 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
+    // Nada embutido em data:, para a Content-Security-Policy continuar fechada.
+    assetsInlineLimit: 0,
   },
 });

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { SectionHeader } from "./shared";
 import { profile } from "@/data/profile";
-import avatar from "@/assets/ernesto-avatar.jpg";
+import avatar from "@/assets/ernesto-avatar.webp";
 
 export default function About() {
   const { kicker, title, bio } = profile.about;
